@@ -1,0 +1,6 @@
+{
+  "name": "AdReportly",
+  "description": "Meta Ads Reporting Studio for performance marketers and digital marketing agencies — upload Excel/CSV exports, configure GST, analyze campaigns, and generate client-ready PDF reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

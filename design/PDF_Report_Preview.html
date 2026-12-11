@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Report Preview — AdReportly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a759e17e48db754b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-light': '#EFF6FF',
+        'on-primary-light': '#003EA8',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-subtle': '#F9FAFB',
+        'on-surface-subtle': '#4B5563',
+        'surface-muted': '#F3F4F6',
+        'on-surface-muted': '#6A707E',
+        'outline': '#E5E7EB',
+        'outline-strong': '#D1D5DB',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-light': '#ECFDF5',
+        'on-success-light': '#005320',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-light': '#FFFBEB',
+        'on-warning-light': '#6E3900',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-light': '#FEF2F2',
+        'on-danger-light': '#93000B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row bg-surface-subtle">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-md py-3 border-b border-outline bg-surface sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+        </div>
+        <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">AdReportly</span>
+      </div>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Main Left Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex w-64 shrink-0 border-r border-outline bg-surface min-h-screen flex-col justify-between z-40">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight" data-design-text-token="headline-sm">AdReportly</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Meta Ads Studio</span>
+          </div>
+        </div>
+
+        <nav aria-label="Main Navigation" class="flex flex-col gap-1">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../create-report-upload/CreateReportUpload.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-light text-on-primary-light transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">post_add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create New Report</span>
+          </a>
+          <a href="../report-history/ReportHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Report History</span>
+          </a>
+          <a href="../client-management/ClientManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Clients</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="#help" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Help &amp; Support</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline">
+        <div class="flex items-center gap-3 p-2 rounded hover:bg-surface-subtle transition-colors duration-state-change">
+          <div class="w-9 h-9 rounded-full bg-primary-light text-on-primary-light flex items-center justify-center shrink-0 font-label text-label-md">AM</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Aarav Mehta</span>
+            <span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">GrowthPulse Digital · Pro</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0">
+      <!-- Sticky PDF Action Bar -->
+      <div class="bg-surface border-b border-outline px-gutter-md sm:px-gutter-xl py-3 flex flex-wrap items-center justify-between gap-gutter-sm sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <a href="../report-analytics/ReportAnalyticsDashboard.html" class="inline-flex items-center gap-1.5 text-on-surface-subtle hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Analytics</span>
+          </a>
+          <span class="text-outline-strong">/</span>
+          <h1 class="font-headline text-headline-sm text-on-surface">PDF Report Preview (A4 Portrait · 3 Pages)</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="../report-configuration/ReportConfiguration.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            <span>Edit Report</span>
+          </a>
+          <a href="../create-report-upload/CreateReportUpload.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span>Generate New Report</span>
+          </a>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">print</span>
+            <span>Print Report</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span>Download PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- A4 Pages Container -->
+      <div class="max-w-[820px] mx-auto px-gutter-md py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- PAGE 1: Executive Summary & KPI Overview -->
+        <article class="bg-surface border border-outline rounded-sm p-gutter-xl sm:p-12 flex flex-col justify-between gap-gutter-xl min-h-[1040px]">
+          <div class="flex flex-col gap-gutter-xl">
+            <!-- Agency & Client Header -->
+            <header class="flex items-start justify-between pb-gutter-lg border-b-2 border-primary">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase tracking-wider text-primary">Meta Ads Performance Report</span>
+                <h2 class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface">Apex Dental Studio</h2>
+                <p class="font-body text-body-md text-on-surface-muted">Reporting Period: 01 November – 30 November 2026</p>
+              </div>
+              <div class="text-right flex flex-col items-end gap-1">
+                <span class="font-headline text-headline-sm text-on-surface">GrowthPulse Digital</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Prepared on 30 Nov 2026</span>
+              </div>
+            </header>
+
+            <!-- Executive Summary -->
+            <section class="flex flex-col gap-2">
+              <h3 class="font-headline text-headline-md text-on-surface">1. Executive Summary</h3>
+              <p class="font-body text-body-md text-on-surface-subtle leading-relaxed">
+                During November 2026, Meta advertising campaigns for Apex Dental Studio generated <strong>1,420 qualified patient leads</strong> at an average cost of <strong>₹339.79 per lead</strong>. Total attributed conversion value reached <strong>₹21,30,000</strong>, delivering a strong <strong>4.41x Return on Ad Spend (ROAS)</strong>.
+              </p>
+            </section>
+
+            <!-- Clean KPI Cards -->
+            <section class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
+              <div class="border border-outline rounded p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-muted">Total Ad Spend (Excl. GST)</span>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">₹4,82,500</span>
+              </div>
+              <div class="border border-outline rounded p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-muted">Total Leads Generated</span>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">1,420</span>
+              </div>
+              <div class="border border-outline rounded p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-muted">Cost Per Lead</span>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">₹339.79</span>
+              </div>
+              <div class="border border-outline rounded p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-muted">Conversion Value</span>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">₹21,30,000</span>
+              </div>
+              <div class="bg-primary-light border border-outline rounded p-gutter-md flex flex-col gap-1 sm:col-span-2">
+                <span class="font-label text-label-md text-on-primary-light">Return on Ad Spend (ROAS)</span>
+                <span class="font-headline text-headline-lg text-primary tabular-nums">4.41x</span>
+              </div>
+            </section>
+
+            <!-- Mini Chart in PDF -->
+            <section class="flex flex-col gap-3">
+              <h3 class="font-headline text-headline-md text-on-surface">2. Weekly Spend vs. Conversion Value</h3>
+              <div class="border border-outline rounded p-gutter-md">
+                <svg viewBox="0 0 600 150" class="w-full h-36" role="img" aria-label="PDF weekly spend vs conversion value chart">
+                  <line x1="0" y1="125" x2="600" y2="125" stroke="#E5E7EB" stroke-width="1"></line>
+                  <rect x="45" y="92" width="28" height="33" rx="2" fill="#D1D5DB"></rect>
+                  <rect x="78" y="42" width="28" height="83" rx="2" fill="#2563EB"></rect>
+                  <text x="75" y="142" text-anchor="middle" fill="#6A707E" font-size="11" font-family="Inter, sans-serif">Wk 1</text>
+                  <rect x="185" y="88" width="28" height="37" rx="2" fill="#D1D5DB"></rect>
+                  <rect x="218" y="34" width="28" height="91" rx="2" fill="#2563EB"></rect>
+                  <text x="215" y="142" text-anchor="middle" fill="#6A707E" font-size="11" font-family="Inter, sans-serif">Wk 2</text>
+                  <rect x="325" y="84" width="28" height="41" rx="2" fill="#D1D5DB"></rect>
+                  <rect x="358" y="22" width="28" height="103" rx="2" fill="#2563EB"></rect>
+                  <text x="355" y="142" text-anchor="middle" fill="#6A707E" font-size="11" font-family="Inter, sans-serif">Wk 3</text>
+                  <rect x="465" y="90" width="28" height="35" rx="2" fill="#D1D5DB"></rect>
+                  <rect x="498" y="30" width="28" height="95" rx="2" fill="#2563EB"></rect>
+                  <text x="495" y="142" text-anchor="middle" fill="#6A707E" font-size="11" font-family="Inter, sans-serif">Wk 4</text>
+                </svg>
+              </div>
+            </section>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-outline flex items-center justify-between font-body text-body-sm text-on-surface-muted">
+            <span>Prepared by GrowthPulse Digital · Confidential Client Report</span>
+            <span class="tabular-nums">Page 1 of 3</span>
+          </footer>
+        </article>
+
+        <!-- PAGE 2: Campaign-wise Performance & Analytics -->
+        <article class="bg-surface border border-outline rounded-sm p-gutter-xl sm:p-12 flex flex-col justify-between gap-gutter-xl min-h-[1040px]">
+          <div class="flex flex-col gap-gutter-xl">
+            <header class="flex items-center justify-between pb-gutter-md border-b border-outline">
+              <span class="font-headline text-headline-sm text-on-surface">Apex Dental Studio — Campaign Performance</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Nov 2026</span>
+            </header>
+
+            <section class="flex flex-col gap-3">
+              <h3 class="font-headline text-headline-md text-on-surface">3. Campaign-wise Breakdown</h3>
+              <div class="w-full overflow-x-auto border border-outline rounded">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-subtle border-b border-outline">
+                    <tr>
+                      <th scope="col" class="py-2.5 px-3 font-label text-label-md text-on-surface-muted">Campaign</th>
+                      <th scope="col" class="py-2.5 px-3 font-label text-label-md text-on-surface-muted text-right">Spend</th>
+                      <th scope="col" class="py-2.5 px-3 font-label text-label-md text-on-surface-muted text-right">Leads</th>
+                      <th scope="col" class="py-2.5 px-3 font-label text-label-md text-on-surface-muted text-right">CPL</th>
+                      <th scope="col" class="py-2.5 px-3 font-label text-label-md text-on-surface-muted text-right">Value</th>
+                      <th scope="col" class="py-2.5 px-3 font-label text-label-md text-on-surface-muted text-right">ROAS</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline text-body-sm">
+                    <tr>
+                      <td class="py-3 px-3 font-medium text-on-surface">Implants Lead Gen — Reels &amp; Feed</td>
+                      <td class="py-3 px-3 text-right tabular-nums">₹1,64,200</td>
+                      <td class="py-3 px-3 text-right tabular-nums">492</td>
+                      <td class="py-3 px-3 text-right tabular-nums">₹333.74</td>
+                      <td class="py-3 px-3 text-right tabular-nums">₹7,87,200</td>
+                      <td class="py-3 px-3 text-right font-semibold text-primary tabular-nums">4.79x</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-3 font-medium text-on-surface">Invisible Aligners — Broad</td>
+                      <td class="py-3 px-3 text-right tabular-nums">₹1,42,800</td>
+                      <td class="py-3 px-3 text-right tabular-nums">418</td>
+                      <td class="py-3 px-3 text-right tabular-nums">₹341.63</td>
+                      <td class="py-3 px-3 text-right tabular-nums">₹6,47,900</td>
+                      <td class="py-3 px-3 text-right font-semibold text-primary tabular-nums">4.54x</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-3 font-medium text-on-surface">Retargeting — Website Visitors 30D</td>
+                      <td class="py-3 px-3 text-right tabular-nums">₹98,500</td>
+                      <td class="py-3 px-3 text-right tabular-nums">312</td>
+                      <td class="py-3 px-3 text-right tabular-nums">₹315.71</td>
+                      <td class="py-3 px-3 text-right tabular-nums">₹4,68,000</td>
+                      <td class="py-3 px-3 text-right font-semibold text-primary tabular-nums">4.75x</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-3 font-medium text-on-surface">Smile Makeover — Local Awareness</td>
+                      <td class="py-3 px-3 text-right tabular-nums">₹77,000</td>
+                      <td class="py-3 px-3 text-right tabular-nums">198</td>
+                      <td class="py-3 px-3 text-right tabular-nums">₹388.89</td>
+                      <td class="py-3 px-3 text-right tabular-nums">₹2,26,900</td>
+                      <td class="py-3 px-3 text-right font-semibold text-on-surface tabular-nums">2.95x</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-outline flex items-center justify-between font-body text-body-sm text-on-surface-muted">
+            <span>Prepared by GrowthPulse Digital · Confidential Client Report</span>
+            <span class="tabular-nums">Page 2 of 3</span>
+          </footer>
+        </article>
+
+        <!-- PAGE 3: Insights, Observations & GST Breakdown -->
+        <article class="bg-surface border border-outline rounded-sm p-gutter-xl sm:p-12 flex flex-col justify-between gap-gutter-xl min-h-[1040px]">
+          <div class="flex flex-col gap-gutter-xl">
+            <header class="flex items-center justify-between pb-gutter-md border-b border-outline">
+              <span class="font-headline text-headline-sm text-on-surface">Apex Dental Studio — Insights &amp; GST Summary</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Nov 2026</span>
+            </header>
+
+            <section class="flex flex-col gap-3">
+              <h3 class="font-headline text-headline-md text-on-surface">4. Key Observations &amp; Next Steps</h3>
+              <ul class="flex flex-col gap-3 font-body text-body-md text-on-surface-subtle">
+                <li><strong>Top Performer:</strong> Dental Implants Reels &amp; Feed generated the highest volume of patient inquiries (492) with a 4.79x ROAS.</li>
+                <li><strong>Retargeting Efficiency:</strong> Website visitor retargeting achieved the lowest Cost Per Lead at ₹315.71.</li>
+                <li><strong>December Plan:</strong> Reallocate 15% of local awareness budget toward high-converting Implants video creatives.</li>
+              </ul>
+            </section>
+
+            <section class="flex flex-col gap-3">
+              <h3 class="font-headline text-headline-md text-on-surface">5. GST Billing Breakdown</h3>
+              <div class="border border-outline rounded p-gutter-lg bg-surface-subtle flex flex-col gap-3">
+                <div class="flex items-center justify-between font-body text-body-md">
+                  <span class="text-on-surface-muted">Advertising Spend (Before GST)</span>
+                  <span class="font-medium text-on-surface tabular-nums">₹4,82,500.00</span>
+                </div>
+                <div class="flex items-center justify-between font-body text-body-md">
+                  <span class="text-on-surface-muted">GST (18% IGST / CGST+SGST)</span>
+                  <span class="font-medium text-on-surface tabular-nums">₹86,850.00</span>
+                </div>
+                <div class="pt-3 border-t border-outline flex items-center justify-between font-headline text-headline-md">
+                  <span class="text-on-surface">Total Spend (Including GST)</span>
+                  <span class="text-primary tabular-nums">₹5,69,350.00</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-outline flex items-center justify-between font-body text-body-sm text-on-surface-muted">
+            <span>Prepared by GrowthPulse Digital · Confidential Client Report</span>
+            <span class="tabular-nums">Page 3 of 3</span>
+          </footer>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('app-sidebar');
+    if (menuBtn && sidebar) {
+      menuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('fixed');
+        sidebar.classList.toggle('inset-y-0');
+        sidebar.classList.toggle('left-0');
+      });
+    }
+  </script>
+
+
+</body></html>

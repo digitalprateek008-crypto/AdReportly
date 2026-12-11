@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create New Report — Upload — AdReportly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a759e17e48db754b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-light': '#EFF6FF',
+        'on-primary-light': '#003EA8',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-subtle': '#F9FAFB',
+        'on-surface-subtle': '#4B5563',
+        'surface-muted': '#F3F4F6',
+        'on-surface-muted': '#6A707E',
+        'outline': '#E5E7EB',
+        'outline-strong': '#D1D5DB',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-light': '#ECFDF5',
+        'on-success-light': '#005320',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-light': '#FFFBEB',
+        'on-warning-light': '#6E3900',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-light': '#FEF2F2',
+        'on-danger-light': '#93000B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row bg-surface">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-md py-3 border-b border-outline bg-surface sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+        </div>
+        <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">AdReportly</span>
+      </div>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Main Left Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex w-64 shrink-0 border-r border-outline bg-surface min-h-screen flex-col justify-between z-40">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight" data-design-text-token="headline-sm">AdReportly</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Meta Ads Studio</span>
+          </div>
+        </div>
+
+        <nav aria-label="Main Navigation" class="flex flex-col gap-1">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../create-report-upload/CreateReportUpload.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-light text-on-primary-light transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">post_add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create New Report</span>
+          </a>
+          <a href="../report-history/ReportHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Report History</span>
+          </a>
+          <a href="../client-management/ClientManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Clients</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="#help" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Help &amp; Support</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline">
+        <div class="flex items-center gap-3 p-2 rounded hover:bg-surface-subtle transition-colors duration-state-change">
+          <div class="w-9 h-9 rounded-full bg-primary-light text-on-primary-light flex items-center justify-center shrink-0 font-label text-label-md">AM</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Aarav Mehta</span>
+            <span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">GrowthPulse Digital · Pro</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 bg-surface">
+      <div class="max-w-[960px] mx-auto px-gutter-md sm:px-gutter-xl py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Stepper -->
+        <nav aria-label="Report creation steps" class="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-md pb-gutter-md border-b border-outline">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">1</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Upload Export</span>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-surface-muted text-on-surface-muted flex items-center justify-center font-label text-label-md">2</span>
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Preview &amp; Mapping</span>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-surface-muted text-on-surface-muted flex items-center justify-center font-label text-label-md">3</span>
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Configure &amp; GST</span>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-surface-muted text-on-surface-muted flex items-center justify-center font-label text-label-md">4</span>
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Analytics &amp; PDF</span>
+          </div>
+        </nav>
+
+        <!-- Heading -->
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface" data-design-text-token="display-lg">Create Your Performance Report</h1>
+          <p class="font-body text-body-lg text-on-surface-muted" data-design-text-token="body-lg">Upload your Meta Ads Manager export to generate a professional performance report.</p>
+        </header>
+
+        <!-- Drag and Drop Upload Zone -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="border-2 border-dashed border-outline-strong hover:border-primary bg-surface-subtle/60 rounded-xl p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md transition-colors duration-state-change">
+            <div class="w-14 h-14 rounded-full bg-primary-light text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">cloud_upload</span>
+            </div>
+            <div class="flex flex-col gap-1 max-w-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Drag and drop your Meta Ads export here</h2>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Supports Excel (.xlsx), Excel (.xls), and CSV files up to 25 MB.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+              <label for="file-upload-input" class="cursor-pointer inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Browse Files</span>
+              </label>
+              <input id="file-upload-input" type="file" accept=".xlsx,.xls,.csv" class="hidden">
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-1">
+              <span class="font-mono text-mono-sm text-on-surface-subtle bg-surface border border-outline px-2.5 py-1 rounded" data-design-text-token="mono-sm">.xlsx</span>
+              <span class="font-mono text-mono-sm text-on-surface-subtle bg-surface border border-outline px-2.5 py-1 rounded" data-design-text-token="mono-sm">.xls</span>
+              <span class="font-mono text-mono-sm text-on-surface-subtle bg-surface border border-outline px-2.5 py-1 rounded" data-design-text-token="mono-sm">.csv</span>
+            </div>
+          </div>
+
+          <!-- Uploaded File & Progress State -->
+          <div id="uploaded-file-card" class="bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded bg-primary-light text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-mono-md text-on-surface truncate" data-design-text-token="mono-md">apex_dental_meta_ads_nov_2026.xlsx</span>
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">1.42 MB · 148 rows detected · Ready for column mapping</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <span class="font-label text-label-md text-on-success-light bg-success-light px-2.5 py-0.5 rounded-full" data-design-text-token="label-md">100% Uploaded</span>
+                <button id="remove-file-btn" type="button" aria-label="Remove uploaded file" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded border border-outline text-on-surface-subtle hover:bg-danger-light hover:text-on-danger-light hover:border-danger-light transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Remove</span>
+                </button>
+              </div>
+            </div>
+            <!-- Upload Progress Bar -->
+            <div class="w-full h-1.5 bg-surface-muted rounded-full overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full bg-primary rounded-full" style="width: 100%;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Example of Supported Meta Ads Export Columns -->
+        <section class="bg-surface-subtle border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Supported Meta Ads Manager Export Columns</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Standard Ads Manager exports are detected automatically. Here is an example of expected column headers:</p>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto bg-surface border border-outline rounded">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline">
+                <tr>
+                  <th scope="col" class="py-2.5 px-3 font-mono text-mono-sm text-on-surface-muted">Reporting Starts</th>
+                  <th scope="col" class="py-2.5 px-3 font-mono text-mono-sm text-on-surface-muted">Campaign Name</th>
+                  <th scope="col" class="py-2.5 px-3 font-mono text-mono-sm text-on-surface-muted">Ad Set Name</th>
+                  <th scope="col" class="py-2.5 px-3 font-mono text-mono-sm text-on-surface-muted text-right">Amount Spent (INR)</th>
+                  <th scope="col" class="py-2.5 px-3 font-mono text-mono-sm text-on-surface-muted text-right">Impressions</th>
+                  <th scope="col" class="py-2.5 px-3 font-mono text-mono-sm text-on-surface-muted text-right">Results</th>
+                  <th scope="col" class="py-2.5 px-3 font-mono text-mono-sm text-on-surface-muted text-right">Purchase Value</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr>
+                  <td class="py-2.5 px-3 font-mono text-mono-sm text-on-surface tabular-nums">2026-11-01</td>
+                  <td class="py-2.5 px-3 font-body text-body-sm text-on-surface">Implants Lead Gen — Search &amp; Reels</td>
+                  <td class="py-2.5 px-3 font-body text-body-sm text-on-surface-muted">Lookalike 2% — Mumbai</td>
+                  <td class="py-2.5 px-3 font-body text-body-sm text-on-surface text-right tabular-nums">48,250.00</td>
+                  <td class="py-2.5 px-3 font-body text-body-sm text-on-surface text-right tabular-nums">184,200</td>
+                  <td class="py-2.5 px-3 font-body text-body-sm text-on-surface text-right tabular-nums">142</td>
+                  <td class="py-2.5 px-3 font-body text-body-sm text-on-surface text-right tabular-nums">213,000.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Footer Navigation -->
+        <footer class="flex items-center justify-between pt-gutter-md border-t border-outline">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-surface text-on-surface border border-outline hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel</span>
+          </a>
+          <a href="../data-preview-mapping/DataPreviewMapping.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue to Column Mapping</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('app-sidebar');
+    if (menuBtn && sidebar) {
+      menuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('fixed');
+        sidebar.classList.toggle('inset-y-0');
+        sidebar.classList.toggle('left-0');
+      });
+    }
+    const removeBtn = document.getElementById('remove-file-btn');
+    const fileCard = document.getElementById('uploaded-file-card');
+    if (removeBtn && fileCard) {
+      removeBtn.addEventListener('click', () => {
+        fileCard.classList.add('hidden');
+      });
+    }
+  </script>
+
+
+</body></html>

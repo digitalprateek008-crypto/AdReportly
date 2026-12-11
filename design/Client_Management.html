@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Management — AdReportly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a759e17e48db754b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-light': '#EFF6FF',
+        'on-primary-light': '#003EA8',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-subtle': '#F9FAFB',
+        'on-surface-subtle': '#4B5563',
+        'surface-muted': '#F3F4F6',
+        'on-surface-muted': '#6A707E',
+        'outline': '#E5E7EB',
+        'outline-strong': '#D1D5DB',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-light': '#ECFDF5',
+        'on-success-light': '#005320',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-light': '#FFFBEB',
+        'on-warning-light': '#6E3900',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-light': '#FEF2F2',
+        'on-danger-light': '#93000B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row bg-surface">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-md py-3 border-b border-outline bg-surface sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+        </div>
+        <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">AdReportly</span>
+      </div>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Main Left Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex w-64 shrink-0 border-r border-outline bg-surface min-h-screen flex-col justify-between z-40">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight" data-design-text-token="headline-sm">AdReportly</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Meta Ads Studio</span>
+          </div>
+        </div>
+
+        <nav aria-label="Main Navigation" class="flex flex-col gap-1">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../create-report-upload/CreateReportUpload.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">post_add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create New Report</span>
+          </a>
+          <a href="../report-history/ReportHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Report History</span>
+          </a>
+          <a href="../client-management/ClientManagement.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-light text-on-primary-light transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Clients</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="#help" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Help &amp; Support</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline">
+        <div class="flex items-center gap-3 p-2 rounded hover:bg-surface-subtle transition-colors duration-state-change">
+          <div class="w-9 h-9 rounded-full bg-primary-light text-on-primary-light flex items-center justify-center shrink-0 font-label text-label-md">AM</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Aarav Mehta</span>
+            <span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">GrowthPulse Digital · Pro</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 bg-surface">
+      <div class="max-w-[1184px] mx-auto px-gutter-md sm:px-gutter-xl py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Clients</h1>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Save client GST preferences, currencies, and default conversion metrics for one-click reporting.</p>
+          </div>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Client</span>
+          </button>
+        </header>
+
+        <!-- Two-Column Layout: Saved Clients + Add/Edit Preferences Form -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+          <!-- Saved Clients List (2 cols) -->
+          <section class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Apex Dental Studio</h2>
+                  <span class="font-label text-label-md text-on-primary-light bg-primary-light px-2.5 py-0.5 rounded-full">GST 18%</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">Dr. Rohan Kapoor · Healthcare</p>
+                <dl class="grid grid-cols-2 gap-2 pt-2 text-body-sm">
+                  <div><dt class="text-on-surface-muted">Currency</dt><dd class="font-medium text-on-surface">INR (₹)</dd></div>
+                  <div><dt class="text-on-surface-muted">Metric</dt><dd class="font-medium text-on-surface">Leads</dd></div>
+                </dl>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-muted">6 reports</span>
+                <button type="button" class="px-3 py-1.5 rounded border border-outline text-on-surface hover:bg-surface-subtle font-label text-label-md">Edit Preferences</button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Verve Skincare India</h2>
+                  <span class="font-label text-label-md text-on-primary-light bg-primary-light px-2.5 py-0.5 rounded-full">GST 18%</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">Ananya Verma · D2C Beauty</p>
+                <dl class="grid grid-cols-2 gap-2 pt-2 text-body-sm">
+                  <div><dt class="text-on-surface-muted">Currency</dt><dd class="font-medium text-on-surface">INR (₹)</dd></div>
+                  <div><dt class="text-on-surface-muted">Metric</dt><dd class="font-medium text-on-surface">Purchases</dd></div>
+                </dl>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-muted">9 reports</span>
+                <button type="button" class="px-3 py-1.5 rounded border border-outline text-on-surface hover:bg-surface-subtle font-label text-label-md">Edit Preferences</button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="font-headline text-headline-sm text-on-surface">UrbanNest Realty</h2>
+                  <span class="font-label text-label-md text-on-primary-light bg-primary-light px-2.5 py-0.5 rounded-full">GST 18%</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">Vikramaditya Joshi · Real Estate</p>
+                <dl class="grid grid-cols-2 gap-2 pt-2 text-body-sm">
+                  <div><dt class="text-on-surface-muted">Currency</dt><dd class="font-medium text-on-surface">INR (₹)</dd></div>
+                  <div><dt class="text-on-surface-muted">Metric</dt><dd class="font-medium text-on-surface">Leads</dd></div>
+                </dl>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-muted">4 reports</span>
+                <button type="button" class="px-3 py-1.5 rounded border border-outline text-on-surface hover:bg-surface-subtle font-label text-label-md">Edit Preferences</button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="font-headline text-headline-sm text-on-surface">FitCore Studios</h2>
+                  <span class="font-label text-label-md text-on-surface-muted bg-surface-muted px-2.5 py-0.5 rounded-full">No GST</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">Neha Kulkarni · Fitness</p>
+                <dl class="grid grid-cols-2 gap-2 pt-2 text-body-sm">
+                  <div><dt class="text-on-surface-muted">Currency</dt><dd class="font-medium text-on-surface">USD ($)</dd></div>
+                  <div><dt class="text-on-surface-muted">Metric</dt><dd class="font-medium text-on-surface">Leads</dd></div>
+                </dl>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-muted">5 reports</span>
+                <button type="button" class="px-3 py-1.5 rounded border border-outline text-on-surface hover:bg-surface-subtle font-label text-label-md">Edit Preferences</button>
+              </footer>
+            </article>
+          </section>
+
+          <!-- Right Column: Client Preferences Editor -->
+          <aside class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface pb-gutter-sm border-b border-outline">Client Preferences</h2>
+            <form class="flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Client Name</span>
+                <input type="text" value="Dr. Rohan Kapoor" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Business Name</span>
+                <input type="text" value="Apex Dental Studio" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+              </label>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">GST Preference</span>
+                  <select class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+                    <option selected>Yes (Applicable)</option>
+                    <option>No</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">GST Rate (%)</span>
+                  <input type="number" value="18" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Default Currency</span>
+                  <select class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+                    <option selected>INR (₹)</option>
+                    <option>USD ($)</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Default Metric</span>
+                  <select class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+                    <option selected>Leads</option>
+                    <option>Purchases</option>
+                    <option>App Installs</option>
+                  </select>
+                </label>
+              </div>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Report Branding</span>
+                <select class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+                  <option selected>Agency Co-branded (GrowthPulse + Client)</option>
+                  <option>White-label (Client Logo Only)</option>
+                </select>
+              </label>
+              <button type="button" class="w-full mt-2 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Save Client Preferences</span>
+              </button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('app-sidebar');
+    if (menuBtn && sidebar) {
+      menuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('fixed');
+        sidebar.classList.toggle('inset-y-0');
+        sidebar.classList.toggle('left-0');
+      });
+    }
+  </script>
+
+
+</body></html>
